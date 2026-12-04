@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "agent-os": {
+      "source": {
+        "source": "github",
+        "repo": "griff843/Agent-OS"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "agent-os-core@agent-os": true
+  }
+}

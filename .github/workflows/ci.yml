@@ -29,6 +29,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # The API imports Prisma enums and types, which exist only after generate.
+      - name: Generate Prisma Client
+        run: pnpm db:generate
+
       - name: Run linting
         run: pnpm lint
 

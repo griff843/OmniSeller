@@ -1,3 +1,3 @@
 module.exports = {
-  extends: ['@omniseller/config/eslint-nextjs.js'],
+  extends: [require.resolve('@omniseller/config/eslint-nextjs.js')],
 };
