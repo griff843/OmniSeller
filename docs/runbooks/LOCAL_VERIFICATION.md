@@ -45,9 +45,13 @@ Both commands should pass from main before committing or pushing.
 
 Use the local issue queue at `.agent-os/issues.json`, run a dry-run first, then execute one lane:
 
+The `agent-os` CLI is not a dependency of this repo (it isn't published to a registry, and a local
+`file:` path breaks `pnpm install` in CI). Run it from an Agent-OS checkout next to this repo, after
+`pnpm install && pnpm build` there:
+
 ```bash
-pnpm exec agent-os loop --dry-run --issues-file .agent-os/issues.json --label ready
-pnpm exec agent-os loop --execute --issues-file .agent-os/issues.json --label ready --limit 1 --skip-install
+node ../Agent-OS/packages/cli/dist/bin.js loop --dry-run --issues-file .agent-os/issues.json --label ready
+node ../Agent-OS/packages/cli/dist/bin.js loop --execute --issues-file .agent-os/issues.json --label ready --limit 1 --skip-install
 ```
 
 Issue queue entries must use concrete file paths. Do not use directory scopes such as
